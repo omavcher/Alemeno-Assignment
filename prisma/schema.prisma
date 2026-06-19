@@ -1,0 +1,52 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Job {
+  id              String        @id @default(uuid())
+  filename        String
+  status          String        @default("pending") // pending, processing, completed, failed
+  row_count_raw   Int           @default(0)
+  row_count_clean Int           @default(0)
+  created_at      DateTime      @default(now())
+  completed_at    DateTime?
+  error_message   String?
+  transactions    Transaction[]
+  summary         JobSummary?
+}
+
+model Transaction {
+  id               String    @id @default(uuid())
+  job_id           String
+  job              Job       @relation(fields: [job_id], references: [id], onDelete: Cascade)
+  txn_id           String?
+  date             DateTime?
+  merchant         String
+  amount           Float
+  currency         String
+  status           String
+  category         String
+  account_id       String
+  is_anomaly       Boolean   @default(false)
+  anomaly_reason   String?
+  llm_category     String?
+  llm_raw_response String?
+  llm_failed       Boolean   @default(false)
+}
+
+model JobSummary {
+  id              String   @id @default(uuid())
+  job_id          String   @unique
+  job             Job      @relation(fields: [job_id], references: [id], onDelete: Cascade)
+  total_spend_inr Float    @default(0)
+  total_spend_usd Float    @default(0)
+  top_merchants   Json     // [{"merchant": "Swiggy", "spend": "5000.00 INR"}]
+  anomaly_count   Int      @default(0)
+  narrative       String
+  risk_level      String   // low, medium, high
+}
