@@ -10,6 +10,10 @@ This is a backend pipeline built for processing transactional CSV records, norma
 
 ---
 
+![System Architecture Diagram](architecture_diagram.png)
+
+---
+
 ## Folder Structure
 ```
 ├── prisma/

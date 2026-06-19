@@ -1,4 +1,7 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const apiKey = process.env.GEMINI_API_KEY;
 const isApiKeyPlaceholder = !apiKey || apiKey === 'YOUR_GEMINI_API_KEY_HERE';
@@ -75,7 +78,7 @@ Respond with a JSON array of objects. Each object must have:
   try {
     const responseText = await callWithRetry(async () => {
       const model = genAI.getGenerativeModel({
-        model: 'gemini-1.5-flash',
+        model: 'gemini-2.5-flash',
         generationConfig: { responseMimeType: 'application/json' }
       });
       const result = await model.generateContent(prompt);
@@ -170,7 +173,7 @@ Provide a structured JSON output with the exact keys:
   try {
     const responseText = await callWithRetry(async () => {
       const model = genAI.getGenerativeModel({
-        model: 'gemini-1.5-flash',
+        model: 'gemini-2.5-flash',
         generationConfig: { responseMimeType: 'application/json' }
       });
       const result = await model.generateContent(prompt);
